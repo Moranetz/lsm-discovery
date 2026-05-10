@@ -90,7 +90,7 @@ If you use this package in research:
   author = {Moranetz, Marion},
   title = {lsm-discovery: Open Python Implementation of Language Style Matching},
   year = {2026},
-  url = {https://github.com/melmarion/lsm-discovery},
+  url = {https://github.com/moranetz/lsm-discovery},
 }
 ```
 
@@ -109,6 +109,6 @@ MIT — see [LICENSE](LICENSE).
 
 ## Author
 
-Marion Moranetz · [github.com/melmarion](https://github.com/melmarion) · [linkedin.com/in/melmarion](https://linkedin.com/in/melmarion)
+Marion Moranetz · [github.com/moranetz](https://github.com/moranetz) · [linkedin.com/in/marionmoranetz](https://linkedin.com/in/marionmoranetz)
 
 Built while preparing for the Stripe Funded Startups AE seat. The package is a discovery-skill diagnostic; the seat is the application.
