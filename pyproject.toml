@@ -54,9 +54,9 @@ notebook = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/melmarion/lsm-discovery"
-Documentation = "https://github.com/melmarion/lsm-discovery/blob/main/docs/METHODOLOGY.md"
-Issues = "https://github.com/melmarion/lsm-discovery/issues"
+Homepage = "https://github.com/moranetz/lsm-discovery"
+Documentation = "https://github.com/moranetz/lsm-discovery/blob/main/docs/METHODOLOGY.md"
+Issues = "https://github.com/moranetz/lsm-discovery/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["lsm_discovery"]
