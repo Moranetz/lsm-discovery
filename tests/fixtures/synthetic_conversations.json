@@ -1,0 +1,34 @@
+{
+  "_doc": "Hand-built conversations with hand-computed expected LSM scores. Use these as regression fixtures so refactors don't silently change scoring behavior. Each entry includes the rationale for the expected score so you can re-derive if word lists change.",
+
+  "identical_speakers": {
+    "speaker_a": ["I think we should pick the Tuesday slot.", "It works better with my schedule."],
+    "speaker_b": ["I think we should pick the Tuesday slot.", "It works better with my schedule."],
+    "expected_classical_lsm": 1.0,
+    "rationale": "Same tokens → identical category frequencies → per-category score = 1.0 for all 9 → mean = 1.0"
+  },
+
+  "near_match_persuasion_for_good_style": {
+    "speaker_a": [
+      "Hi! What charity were you thinking about supporting today?",
+      "I've heard great things about Save the Children.",
+      "Have you donated to them before?"
+    ],
+    "speaker_b": [
+      "Hi there. I was thinking about Save the Children too.",
+      "I haven't donated before but I'm open to it.",
+      "What's the typical amount people give?"
+    ],
+    "expected_classical_lsm_min": 0.75,
+    "expected_classical_lsm_max": 0.95,
+    "rationale": "Both speakers use a similar mix of articles, prepositions, personal pronouns, and auxiliaries. Score should be high but not 1.0 — there's variation in pronoun and quantifier use."
+  },
+
+  "max_mismatch": {
+    "speaker_a": ["The fundamental issue with the argument in the article is the assumption."],
+    "speaker_b": ["Run jump swim climb."],
+    "expected_classical_lsm_max": 0.75,
+    "expected_classical_lsm_min": 0.55,
+    "rationale": "Speaker A is dense in articles, prepositions, auxiliaries. Speaker B has zero function words. The 3 categories Speaker A uses score ~0 (max mismatch). The 6 categories NEITHER speaker uses score ~1 (epsilon-dominated 'match by absence'). Mean ≈ (0+0+0+1+1+1+1+1+1)/9 = 0.667. This is a real property of classical LSM and one of the reasons the literature moved to rLSM (Müller-Frommeyer et al. 2018), which weights by turn-pair occupancy."
+  }
+}
