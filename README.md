@@ -32,6 +32,26 @@ This package implements all three (classical, rLSM, sbLSM), validates them again
 
 The intended use cases are: (1) scientific replication and method comparison, and (2) a measurable diagnostic for client-facing professionals who want to know whether their discovery conversations show the linguistic signature that predicts continuation.
 
+## What this means for sales-discovery calls
+
+If you sell B2B and you run discovery calls, this research applies to you directly. Here is the translation.
+
+**The finding.** When two people in conversation reciprocally adapt their use of function words — articles, prepositions, pronouns, auxiliaries — measurably across the first turns of an interaction, the conversation is more likely to produce a positive downstream outcome (continued relationship, donation, agreement, deal-progression). The signal lives in the *function words*, not the content words, which means it is largely below conscious attention. Most operators do not know they are matching or failing to match.
+
+**Why this matters in discovery.** A discovery call is the operator's first concentrated test of whether the buyer will stay engaged through a 30-minute substantive conversation. LSM (especially the temporally-resolved rLSM variant from Müller-Frommeyer et al. 2018) is one of the few empirically validated linguistic signatures that predicts that engagement. It is the closest thing the research literature has to a *rapport meter* — and unlike practitioner heuristics ("mirror their body language," "match their pace"), it is **measurable on transcripts after the call.**
+
+**What the operator can do with the score.**
+
+1. **Post-call diagnostic.** Run the score on your last 20 discovery-call transcripts (one per deal you've closed and one per deal you've lost). The rLSM-by-call-stage profile of your won deals versus your lost deals is the empirical answer to "what's working in my discovery." Most AEs have never seen this comparison and find the first look genuinely useful.
+
+2. **In-the-moment correction.** While the score itself runs offline, the operator-skill it implies is real-time. The function-word categories the score tracks (articles, pronouns, auxiliaries, etc.) are the categories an attentive listener can shift in their own speech mid-call. The discipline is: when the buyer uses *we*, you use *we* (not *you*); when the buyer uses *might*, you use *might* (not *will*); when the buyer hedges with *kind of*, you hedge with *kind of*. The score is the way to verify whether the discipline is working over time.
+
+3. **Coaching signal across an SDR/AE team.** Sales managers running rep-coaching cycles can use rLSM as one quantitative input alongside the qualitative call review. The signal is unbiased by the manager's preference for any particular rep's style, which is the kind of input most rep-coaching cycles lack.
+
+**What this is not.** LSM is not a substitute for substantive discovery questions, for the [discovery framework](https://github.com/Moranetz/ae-playbook/blob/main/discovery/framework.md), or for the operator's ability to surface real customer pain. It is a *rapport-signal layer* that sits underneath the substance of the conversation. A discovery call with high LSM and no substance is still a bad discovery call; a discovery call with substance and low LSM is a call where the rapport-signal is leaking. The score tells you which of those two failure modes you're in.
+
+**Where this sits in the broader framework.** This package is the implementation layer. The application to discovery practice lives in the [`ae-playbook`](https://github.com/Moranetz/ae-playbook) repo (specifically the [`discovery/framework.md`](https://github.com/Moranetz/ae-playbook/blob/main/discovery/framework.md) and [`discovery/calibrated-questions.md`](https://github.com/Moranetz/ae-playbook/blob/main/discovery/calibrated-questions.md) documents). The empirical-foundation question of whether LSM-type rapport-signals survive Bayesian meta-analysis in adjacent sales-research literatures lives in the [`closing-evidence-atlas`](https://github.com/Moranetz/closing-evidence-atlas).
+
 ## Status
 
 **Alpha — under active development.** The function-word lists and classical LSM implementation are complete and tested. The rLSM port (from [Müller-Frommeyer's R code](https://github.com/LenaMullerFrommeyer/Introducing-rLSM)) is in progress. Replication results on Persuasion For Good are expected by [DATE].
