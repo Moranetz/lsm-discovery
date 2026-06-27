@@ -15,7 +15,7 @@ def tokenize(text: str) -> list[str]:
     """Lowercase + extract word-like tokens, preserving contractions.
 
     >>> tokenize("I don't think it's that simple.")
-    ["i", "don't", "think", "it's", "that", "simple"]
+    ['i', "don't", 'think', "it's", 'that', 'simple']
     """
     return [m.group(0).lower() for m in _WORD_RE.finditer(text)]
 

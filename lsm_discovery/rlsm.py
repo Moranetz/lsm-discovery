@@ -72,15 +72,6 @@ def _interleave_turns(
     [('a', 'a1'), ('b', 'b1'), ('b', 'b2')]
     """
     out: list[tuple[str, str]] = []
-    a_iter = iter(speaker_a_turns)
-    b_iter = iter(speaker_b_turns)
-    if a_first:
-        first_label, first_iter = "a", a_iter
-        second_label, second_iter = "b", b_iter
-    else:
-        first_label, first_iter = "b", b_iter
-        second_label, second_iter = "a", a_iter
-
     a_remaining = list(speaker_a_turns)
     b_remaining = list(speaker_b_turns)
     a_idx = b_idx = 0
@@ -168,17 +159,25 @@ def rlsm(
     if len(interleaved) < 2:
         return 0.0
 
-    # Pre-compute per-category frequencies for each turn
+    # Pre-compute per-category frequencies for each turn (keeping the speaker
+    # label so we can restrict scoring to genuine cross-speaker reciprocity).
+    speakers: list[str] = []
     turn_freqs: list[dict[str, float]] = []
-    for _speaker, text in interleaved:
+    for speaker, text in interleaved:
         tokens = tokenize(text)
         freqs = {cat.name: category_frequency(tokens, cat.words) for cat in categories}
+        speakers.append(speaker)
         turn_freqs.append(freqs)
 
     # For each consecutive turn-pair, for each category, compute per-pair rLSM
     # and accumulate (skipping NaN per the R algorithm's missing-value rules).
     scores: list[float] = []
     for i in range(len(turn_freqs) - 1):
+        # rLSM measures how the *other* speaker matched the preceding turn. When
+        # turn counts are uneven the interleaving can leave consecutive turns by
+        # the same speaker; those are not reciprocity and must not be scored.
+        if speakers[i] == speakers[i + 1]:
+            continue
         current_freqs = turn_freqs[i]
         next_freqs = turn_freqs[i + 1]
         for cat in categories:
