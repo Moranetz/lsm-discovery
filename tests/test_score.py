@@ -18,7 +18,12 @@ def test_score_returns_lsm_result() -> None:
     assert 0.0 <= r.score <= 1.0
 
 
-@pytest.mark.parametrize("method", ["classical", "rlsm", "sblsm"])
+def test_sblsm_refuses_instead_of_returning_classical() -> None:
+    with pytest.raises(NotImplementedError, match="sbLSM"):
+        score(["hello there"], ["hello back"], method="sblsm")
+
+
+@pytest.mark.parametrize("method", ["classical", "rlsm"])
 def test_all_methods_run(method) -> None:
     r = score(["hello there"], ["hello back"], method=method)
     assert isinstance(r, LSMResult)
