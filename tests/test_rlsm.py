@@ -11,7 +11,6 @@ import pytest
 
 from lsm_discovery.rlsm import _interleave_turns, _per_pair_per_category_rlsm, rlsm
 
-
 # --- _per_pair_per_category_rlsm ─────────────────────────────────────────────
 
 
@@ -146,3 +145,11 @@ def test_rlsm_short_conversation_returns_zero() -> None:
     # validate_turns guards both sides. This test documents that behavior.
     with pytest.raises(ValueError):
         rlsm(a, b)
+
+
+def test_extra_turns_by_one_speaker_are_not_scored_against_themselves() -> None:
+    # B speaks twice in a row with identical wording. Scoring B's second turn
+    # against B's first would add a perfect "match" that A had no part in.
+    a = ["I think the plan works."]
+    b = ["We could try it.", "We could try it."]
+    assert rlsm(a, b) == pytest.approx(rlsm(a, b[:1]))

@@ -72,15 +72,6 @@ def _interleave_turns(
     [('a', 'a1'), ('b', 'b1'), ('b', 'b2')]
     """
     out: list[tuple[str, str]] = []
-    a_iter = iter(speaker_a_turns)
-    b_iter = iter(speaker_b_turns)
-    if a_first:
-        first_label, first_iter = "a", a_iter
-        second_label, second_iter = "b", b_iter
-    else:
-        first_label, first_iter = "b", b_iter
-        second_label, second_iter = "a", a_iter
-
     a_remaining = list(speaker_a_turns)
     b_remaining = list(speaker_b_turns)
     a_idx = b_idx = 0
@@ -177,8 +168,12 @@ def rlsm(
 
     # For each consecutive turn-pair, for each category, compute per-pair rLSM
     # and accumulate (skipping NaN per the R algorithm's missing-value rules).
+    # When one speaker has more turns, their extra turns follow their own turn;
+    # those pairs measure a speaker against themselves, so they are skipped.
     scores: list[float] = []
     for i in range(len(turn_freqs) - 1):
+        if interleaved[i][0] == interleaved[i + 1][0]:
+            continue
         current_freqs = turn_freqs[i]
         next_freqs = turn_freqs[i + 1]
         for cat in categories:
