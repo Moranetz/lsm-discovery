@@ -4,9 +4,9 @@ Open Python implementation of the Pennebaker LSM line of research:
 - Niederhoffer & Pennebaker (2002) — classical LSM
 - Ireland et al. (2011) — predictive validation
 - Müller-Frommeyer et al. (2018) — rLSM (temporal reciprocity)
-- Arnet et al. (2024) — sbLSM (sentence-by-sentence)
+- Arnet et al. (2024) — sbLSM (sentence-by-sentence), not implemented yet
 
-Validated on the Persuasion For Good corpus (Wang et al., 2019, ACL).
+The Persuasion For Good replication (Wang et al., 2019, ACL) has not been run yet.
 """
 
 from __future__ import annotations

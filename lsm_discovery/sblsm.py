@@ -17,7 +17,6 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 
-from lsm_discovery.classical import classical_lsm
 from lsm_discovery.function_words import CATEGORIES, FunctionWordCategory
 
 
@@ -28,8 +27,13 @@ def sblsm(
 ) -> float:
     """Compute sentence-by-sentence LSM (sbLSM) between two speakers.
 
-    NOTE: Stub — currently delegates to classical_lsm. See module docstring.
+    Not implemented yet. An earlier version returned classical_lsm() here, which
+    labelled classical scores as sbLSM. It raises until the Arnet et al. (2024)
+    sentence-pair method is ported.
+
+    Raises:
+        NotImplementedError: always.
     """
-    # TODO(sblsm): implement sentence-segmentation + per-sentence-pair similarity
-    # per Arnet et al. (2024).
-    return classical_lsm(speaker_a_turns, speaker_b_turns, categories=categories)
+    raise NotImplementedError(
+        "sbLSM (Arnet et al., 2024) is not implemented yet. Use method='classical' or 'rlsm'."
+    )
