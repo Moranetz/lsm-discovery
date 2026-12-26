@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "lsm-discovery"
 version = "0.1.0"
-description = "Language Style Matching as a measurable predictor of conversation outcome. Open replication of Pennebaker's LSM line of work, validated on the Persuasion For Good corpus."
+description = "Measures how closely two people's small words match in a conversation (Language Style Matching). Not yet validated on real conversations."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.9"

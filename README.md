@@ -78,5 +78,3 @@ The code is MIT licensed; see [LICENSE](LICENSE).
 ## Author
 
 Marion Moranetz · [github.com/Moranetz](https://github.com/Moranetz) · [linkedin.com/in/marionmoranetz](https://linkedin.com/in/marionmoranetz)
-
-Built while preparing for the Stripe Funded Startups AE seat. The package is a discovery-skill diagnostic; the seat is the application.

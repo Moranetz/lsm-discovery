@@ -1,4 +1,4 @@
-"""lsm-discovery — Language Style Matching as a measurable predictor of conversation outcome.
+"""lsm-discovery — Language Style Matching: how closely two people's small words match.
 
 Open Python implementation of the Pennebaker LSM line of research:
 - Niederhoffer & Pennebaker (2002) — classical LSM
