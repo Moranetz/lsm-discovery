@@ -1,6 +1,14 @@
 # lsm-discovery
 
-Language Style Matching (LSM) for two-party conversations, in Python. LSM measures how closely two speakers use the same small words: articles, prepositions, pronouns, auxiliaries. People do not choose these words on purpose, which is why the Pennebaker line of research treats matching on them as a signal of rapport.
+Two people can match each other's language while refusing each other.
+
+People rarely choose words like "the", "to" and "we" on purpose, so researchers have used them to look for rapport. This Python tool compares two speakers' small words in two ways: over the whole conversation, and reply by reply.
+
+The two ways can disagree. In the example here, two people settle on a Tuesday meeting. Taken as a whole they score 0.81, and reply by reply they score 0.40. Then I tried an argument I made up, where each side says "You are not hearing me" and neither will deal. Reply by reply, that scored 0.77.
+
+So a high number says the sentences are built alike. It can't say whether the people like each other. An earlier version also counted some speakers as matching themselves, which could nearly double the result; that's fixed. I'd like to know whether calls that end in a sale score differently. Nobody has run that here yet.
+
+The method is called Language Style Matching (LSM), from James Pennebaker's line of research.
 
 ```python
 from lsm_discovery import classical_lsm, rlsm, score
@@ -13,7 +21,7 @@ rlsm(a, b)                 # 0.40, each turn compared with the reply that follow
 score(a, b).score          # 0.40, rlsm is the default method
 ```
 
-The two numbers disagree on purpose. Over the whole exchange both speakers use similar amounts of each word class, so classical LSM is high. Turn by turn, each reply shares little with the line before it, so rLSM is low.
+Over the whole exchange both speakers use similar amounts of each word class, so classical LSM is high. Turn by turn, each reply shares little with the line before it, so rLSM is low.
 
 ## Status
 
