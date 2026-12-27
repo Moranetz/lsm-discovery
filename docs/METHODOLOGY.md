@@ -80,7 +80,7 @@ If you need POS-tagged tokenization (for example, to disambiguate "back" the adv
 
 ## Validation against the corpus
 
-The headline replication on the Persuasion For Good corpus is in `notebooks/01_replication_walkthrough.ipynb`. The pre-registered analysis plan:
+The replication on the Persuasion For Good corpus is planned in `notebooks/01_replication_walkthrough.ipynb` and hasn't been run. The analysis plan:
 
 1. Compute classical_lsm, rlsm, sblsm for all 1,017 conversations
 2. For each method, fit:
@@ -96,7 +96,7 @@ The headline replication on the Persuasion For Good corpus is in `notebooks/01_r
 4. Compare methods on (a) point estimate, (b) variance explained, (c) prediction accuracy on a held-out 20% test set
 5. Honest write-up of negative findings if any method does NOT predict donation
 
-**Pre-registration note:** the analysis plan above should be deposited at OSF before running the regressions, to avoid p-hacking. Pre-register at https://osf.io/registrations/ before computing any donation regressions.
+**This plan isn't registered anywhere yet.** It should be deposited at OSF before running the regressions, to avoid p-hacking. Pre-register at https://osf.io/registrations/ before computing any donation regressions.
 
 ---
 
