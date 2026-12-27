@@ -41,7 +41,12 @@ import math
 from collections.abc import Iterable
 from typing import NamedTuple
 
-from lsm_discovery._utils import category_frequency, tokenize, validate_turns
+from lsm_discovery._utils import (
+    category_frequency,
+    require_function_words,
+    tokenize,
+    validate_turns,
+)
 from lsm_discovery.function_words import CATEGORIES, FunctionWordCategory
 
 EPSILON = 0.0001
@@ -138,11 +143,11 @@ def rlsm(
         a_first: If True (default), speaker A speaks first. If False, B speaks first.
 
     Returns:
-        A single rLSM score in [0, 1]. Returns 0.0 for conversations too short to
-        score (need at least 2 turns total).
+        A single rLSM score in [0, 1].
 
     Raises:
-        ValueError: if either speaker has no turns.
+        ValueError: if either speaker has no turns, or neither uses any of the words compared.
+            Also if no reply could be compared with the turn before it.
 
     Example:
         >>> a = ["I think we should pick the Tuesday slot."]
@@ -152,12 +157,10 @@ def rlsm(
     """
     a_turns = validate_turns(speaker_a_turns, "speaker_a_turns")
     b_turns = validate_turns(speaker_b_turns, "speaker_b_turns")
+    vocabulary = frozenset().union(*(cat.words for cat in categories))
+    require_function_words(a_turns + b_turns, vocabulary)
 
     interleaved = _interleave_turns(a_turns, b_turns, a_first=a_first)
-
-    # Need at least two turns total to have any pair
-    if len(interleaved) < 2:
-        return 0.0
 
     # Pre-compute per-category frequencies for each turn
     turn_freqs: list[dict[str, float]] = []
@@ -185,9 +188,8 @@ def rlsm(
                 scores.append(score)
 
     if not scores:
-        # Every category was masked out (no turn-pair had any function-word
-        # occupancy on the current side). Return 0.0 as the conservative default.
-        return 0.0
+        # Every category was masked out. 0.0 would read as "no match at all".
+        raise ValueError("No turn with function words is followed by a reply, so rLSM has nothing to score.")
 
     mean_score = sum(scores) / len(scores)
     # Floating-point safety

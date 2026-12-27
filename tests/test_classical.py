@@ -88,9 +88,6 @@ def test_classical_handles_multi_turn_conversations() -> None:
 
 def test_classical_handles_punctuation_and_case() -> None:
     """Tokenizer should normalize case and strip punctuation."""
-    a = ["Hello, World!"]
-    b = ["hello world"]
-    # Both have one token after normalization, neither uses any function words
-    # → should be high (epsilon-dominated near 1.0)
-    s = classical_lsm(a, b)
-    assert s > 0.8
+    a = ["We LIKE the plan, and it's ours!"]
+    b = ["we like the plan and it's ours"]
+    assert classical_lsm(a, b) == pytest.approx(1.0)

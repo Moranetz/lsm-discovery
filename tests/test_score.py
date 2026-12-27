@@ -8,7 +8,7 @@ from lsm_discovery import LSMResult, score
 
 
 def test_score_default_method_is_rlsm() -> None:
-    r = score(["hi"], ["hi"])
+    r = score(["We agree."], ["We do."])
     assert r.method == "rlsm"
 
 

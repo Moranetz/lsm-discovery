@@ -16,7 +16,12 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 
-from lsm_discovery._utils import category_frequency, tokenize, validate_turns
+from lsm_discovery._utils import (
+    category_frequency,
+    require_function_words,
+    tokenize,
+    validate_turns,
+)
 from lsm_discovery.function_words import CATEGORIES, FunctionWordCategory
 
 EPSILON = 0.0001  # From Niederhoffer & Pennebaker (2002), prevents div-by-zero
@@ -55,7 +60,7 @@ def classical_lsm(
         A single LSM score in [0, 1]. Higher means more matched style.
 
     Raises:
-        ValueError: if either speaker has no turns.
+        ValueError: if either speaker has no turns, or neither uses any of the words compared.
 
     Example:
         >>> a = ["I think we should pick the Tuesday slot."]
@@ -65,6 +70,8 @@ def classical_lsm(
     """
     a_turns = validate_turns(speaker_a_turns, "speaker_a_turns")
     b_turns = validate_turns(speaker_b_turns, "speaker_b_turns")
+    vocabulary = frozenset().union(*(cat.words for cat in categories))
+    require_function_words(a_turns + b_turns, vocabulary)
 
     a_tokens = [t for turn in a_turns for t in tokenize(turn)]
     b_tokens = [t for turn in b_turns for t in tokenize(turn)]

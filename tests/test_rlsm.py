@@ -126,25 +126,18 @@ def test_rlsm_diverges_from_classical_on_mismatch_pattern() -> None:
     from lsm_discovery.classical import classical_lsm
 
     # Both speakers use few function words; many categories will be empty.
-    a = ["Run jump swim climb."]
-    b = ["Eat sleep dance sing."]
+    a = ["The team can run and climb."]
+    b = ["The dog sleeps."]
     classical = classical_lsm(a, b)
     reciprocal = rlsm(a, b)
     # rLSM masks out empty-on-both categories; classical scores them ~1.0
     # → rLSM should be less than or equal to classical here.
-    assert reciprocal <= classical + 0.01  # tiny float tolerance
+    assert reciprocal < classical
 
 
-def test_rlsm_short_conversation_returns_zero() -> None:
-    """Need at least 2 turns total to have any pair."""
-    a = ["only one"]
-    b = []  # validate_turns will reject this; test the boundary differently
-    # Actually validate_turns rejects empty B. Test single-turn-each instead.
-    # Single turn each = 2 turns total = 1 pair, which IS scoreable.
-    # The "returns zero" path is unreachable through the public API since
-    # validate_turns guards both sides. This test documents that behavior.
+def test_rlsm_one_sided_conversation_raises() -> None:
     with pytest.raises(ValueError):
-        rlsm(a, b)
+        rlsm(["only one"], [])
 
 
 def test_extra_turns_by_one_speaker_are_not_scored_against_themselves() -> None:

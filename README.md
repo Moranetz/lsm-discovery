@@ -55,7 +55,7 @@ Per category, similarity is `1 − |freq_a − freq_b| / (freq_a + freq_b + 0.00
 
 ## Verification
 
-`pytest` runs 54 tests: the word lists, tokenizer, classical formula, rLSM's missing-value rules against hand-computed values, the same-speaker skip, and `score()` dispatch. `ruff check lsm_discovery tests` is clean. GitHub Actions runs both on Python 3.10, 3.11 and 3.12 on every push to main.
+`pytest` runs 65 tests: the word lists, tokenizer, classical formula, rLSM's missing-value rules against hand-computed values, the same-speaker skip, `score()` dispatch, and conversations with nothing to compare, which raise an error instead of a number. `ruff check lsm_discovery tests` is clean. GitHub Actions runs both on Python 3.10, 3.11 and 3.12 on every push to main.
 
 ## Use on sales calls
 
