@@ -1,7 +1,5 @@
 # lsm-discovery
 
-Two people can match each other's language while refusing each other.
-
 People rarely choose words like "the", "to" and "we" on purpose, so researchers have used them to look for rapport. This Python tool compares two speakers' small words in two ways: over the whole conversation, and reply by reply.
 
 The two ways can disagree. In the example here, two people settle on a Tuesday meeting. Taken as a whole they score 0.84, and reply by reply they score 0.51. Then I tried an argument I made up, where each side says "You are not hearing me" and neither will deal. Reply by reply, that scored 0.77.
