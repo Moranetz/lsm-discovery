@@ -4,7 +4,7 @@ Two people can match each other's language while refusing each other.
 
 People rarely choose words like "the", "to" and "we" on purpose, so researchers have used them to look for rapport. This Python tool compares two speakers' small words in two ways: over the whole conversation, and reply by reply.
 
-The two ways can disagree. In the example here, two people settle on a Tuesday meeting. Taken as a whole they score 0.81, and reply by reply they score 0.40. Then I tried an argument I made up, where each side says "You are not hearing me" and neither will deal. Reply by reply, that scored 0.77.
+The two ways can disagree. In the example here, two people settle on a Tuesday meeting. Taken as a whole they score 0.84, and reply by reply they score 0.51. Then I tried an argument I made up, where each side says "You are not hearing me" and neither will deal. Reply by reply, that scored 0.77.
 
 So a high number says the sentences are built alike. It can't say whether the people like each other. An earlier version also counted some speakers as matching themselves, which could nearly double the result; that's fixed. I'd like to know whether calls that end in a sale score differently. Nobody has run that here yet.
 
@@ -16,10 +16,12 @@ from lsm_discovery import classical_lsm, rlsm, score
 a = ["I think we should pick the Tuesday slot.", "It works better with my schedule."]
 b = ["Tuesday works for me too.", "I'll send the calendar invite this afternoon."]
 
-classical_lsm(a, b)        # 0.81, whole-conversation frequencies compared once
-rlsm(a, b)                 # 0.40, each turn compared with the reply that follows it
-score(a, b).score          # 0.40, rlsm is the default method
+classical_lsm(a, b)        # 0.84, whole-conversation frequencies compared once
+rlsm(a, b)                 # 0.51, each turn compared with the reply that follows it
+score(a, b).score          # 0.51, rlsm is the default method
 ```
+
+The two lists have to take turns: a, b, a, b. If one person speaks twice in a row, join those lines into one turn first, or every reply after that is compared with the wrong line. Nothing warns you.
 
 Over the whole exchange both speakers use similar amounts of each word class, so classical LSM is high. Turn by turn, each reply shares little with the line before it, so rLSM is low.
 

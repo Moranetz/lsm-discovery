@@ -80,6 +80,10 @@ PERSONAL_PRONOUNS = FunctionWordCategory(
         "she", "her", "hers", "herself",
         "we", "us", "our", "ours", "ourselves",
         "they", "them", "their", "theirs", "themselves",
+        # contractions; these also count as auxiliary verbs
+        "i'm", "i've", "i'd", "i'll", "you're", "you've", "you'd", "you'll",
+        "he's", "he'd", "he'll", "she's", "she'd", "she'll",
+        "we're", "we've", "we'd", "we'll", "they're", "they've", "they'd", "they'll",
     }),
     source="English personal pronouns + possessives + reflexives. Standard closed class.",
 )
@@ -94,6 +98,8 @@ IMPERSONAL_PRONOUNS = FunctionWordCategory(
         "anyone", "anybody", "anything", "everyone", "everybody", "everything",
         "no one", "nobody", "nothing", "someone", "somebody", "something",
         "who", "whom", "whose", "what", "which",
+        # contractions
+        "it's", "it'll", "that's", "that'll", "what's", "who's",
     }),
     source="English impersonal + demonstrative + indefinite + interrogative pronouns. Pennebaker & King (1999).",
 )

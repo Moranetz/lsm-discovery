@@ -11,8 +11,8 @@ This document records the methodological choices in `lsm-discovery` and the reas
 | 1 | Articles | English grammar; canonical closed class. Pennebaker & King (1999). | The three articles (a, an, the). No ambiguity. |
 | 2 | Prepositions | Penn Treebank POS-tag IN definitions; cross-checked Pennebaker & King (1999). | Some words (e.g., "as", "after") overlap with conjunctions — this is intentional per the original LSM literature. |
 | 3 | Conjunctions | English grammar; coordinating + subordinating. | Overlap with prepositions for some words. |
-| 4 | Personal pronouns | English personal pronouns + possessives + reflexives. | Pennebaker has occasionally split this into 1st/2nd/3rd person sub-categories; we keep them together for compatibility with the 2002 baseline. |
-| 5 | Impersonal pronouns | Pennebaker & King (1999). | Includes demonstratives, indefinites, interrogatives. |
+| 4 | Personal pronouns | English personal pronouns + possessives + reflexives. | Pennebaker has occasionally split this into 1st/2nd/3rd person sub-categories; we keep them together for compatibility with the 2002 baseline. Includes contractions ("i'm", "we'll"), which also count as auxiliary verbs, because each holds one of both. They still shorten a turn by a word, so "I'm glad" and "I am glad" don't score exactly alike. |
+| 5 | Impersonal pronouns | Pennebaker & King (1999). | Includes demonstratives, indefinites, interrogatives, and "it's", "that's", "what's" and "who's". |
 | 6 | Auxiliary verbs | Penn Treebank POS-tag MD definitions. | Includes contractions ("i'm", "won't"). |
 | 7 | High-frequency adverbs | Brown Corpus + COCA frequency rankings. | The loosest category. Pennebaker & King (1999) called this "common adverbs" without enumerating. We make a deliberate cut at high-frequency. |
 | 8 | Negations | Pennebaker & King (1999). | Includes n't contractions; double-counts with auxiliary verbs for those. |

@@ -19,9 +19,9 @@
       "I haven't donated before but I'm open to it.",
       "What's the typical amount people give?"
     ],
-    "expected_classical_lsm_min": 0.75,
+    "expected_classical_lsm_min": 0.70,
     "expected_classical_lsm_max": 0.95,
-    "rationale": "Both speakers use a similar mix of articles, prepositions, personal pronouns, and auxiliaries. Score should be high but not 1.0 — there's variation in pronoun and quantifier use."
+    "rationale": "Both speakers use a similar mix of articles, prepositions, personal pronouns, and auxiliaries. Score should be high but not 1.0 — there's variation in pronoun and quantifier use. The floor was 0.75 until contractions such as I've and What's began to count as pronouns, which moved this pair from above that to 0.74."
   },
 
   "max_mismatch": {
