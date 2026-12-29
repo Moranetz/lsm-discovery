@@ -1,5 +1,9 @@
 # lsm-discovery
 
+<img src="docs/match-77.jpg" width="440" alt="Two cross parrots on one perch, each saying YOU ARE NOT HEARING ME. The plate below reads MATCH .77.">
+
+<sub>The end of a made-up argument. All four lines of it, in `tests/test_readme_example.py`, score 0.77 reply by reply.</sub>
+
 People rarely choose words like "the", "to" and "we" on purpose, so researchers have used them to look for rapport. This Python tool compares two speakers' small words in two ways: over the whole conversation, and reply by reply.
 
 The two ways can disagree. In the example here, two people settle on a Tuesday meeting. Taken as a whole they score 0.84, and reply by reply they score 0.51. Then I tried an argument I made up, where each side says "You are not hearing me" and neither will deal. Reply by reply, that scored 0.77.
@@ -55,7 +59,7 @@ Per category, similarity is `1 − |freq_a − freq_b| / (freq_a + freq_b + 0.00
 
 ## Verification
 
-`pytest` runs 65 tests: the word lists, tokenizer, classical formula, rLSM's missing-value rules against hand-computed values, the same-speaker skip, `score()` dispatch, and conversations with nothing to compare, which raise an error instead of a number. `ruff check lsm_discovery tests` is clean. GitHub Actions runs both on Python 3.10, 3.11 and 3.12 on every push to main.
+`pytest` runs 67 tests: the word lists, tokenizer, classical formula, rLSM's missing-value rules against hand-computed values, the same-speaker skip, `score()` dispatch, and conversations with nothing to compare, which raise an error instead of a number. `ruff check lsm_discovery tests` is clean. GitHub Actions runs both on Python 3.10, 3.11 and 3.12 on every push to main.
 
 ## Use on sales calls
 
