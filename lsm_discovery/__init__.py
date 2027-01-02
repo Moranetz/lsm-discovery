@@ -1,8 +1,8 @@
 """lsm-discovery — Language Style Matching: how closely two people's small words match.
 
 Open Python implementation of the Pennebaker LSM line of research:
-- Niederhoffer & Pennebaker (2002) — classical LSM
-- Ireland et al. (2011) — predictive validation
+- Niederhoffer & Pennebaker (2002) — the idea of style matching
+- Ireland et al. (2011) — classical LSM formula, predictive validation
 - Müller-Frommeyer et al. (2018) — rLSM (temporal reciprocity)
 - Arnet et al. (2024) — sbLSM (sentence-by-sentence), not implemented yet
 

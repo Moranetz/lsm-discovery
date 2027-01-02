@@ -1,7 +1,7 @@
 """Open function-word lists for the 9 LIWC-style categories used in LSM research.
 
 These lists are derived from published, non-proprietary sources and validated against
-the categories Niederhoffer & Pennebaker (2002) used. They are NOT extracted from the
+the nine categories in Ireland et al. (2011). They are NOT extracted from the
 LIWC lexicon (which is proprietary and not redistributable).
 
 Sources for each category are cited inline. Where published research enumerates

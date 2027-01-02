@@ -1,4 +1,6 @@
-"""Classical Language Style Matching (Niederhoffer & Pennebaker, 2002).
+"""Classical Language Style Matching, with the formula from Ireland et al. (2011).
+
+Niederhoffer & Pennebaker (2002) introduced the idea of linguistic style matching.
 
 Per-category formula:
     LSM_c = 1 − |freq_a − freq_b| / (freq_a + freq_b + 0.0001)
@@ -6,7 +8,7 @@ Per-category formula:
 Conversation-level LSM = mean across all 9 function-word categories.
 
 The +0.0001 epsilon prevents divide-by-zero when neither speaker uses any words
-in the category. It is from the original paper.
+in the category. It is from Ireland et al. (2011).
 
 Note that this metric averages out temporal dynamics; if you want a measure that
 captures turn-by-turn reciprocal adaptation, use ``lsm_discovery.rlsm`` instead.
@@ -24,7 +26,7 @@ from lsm_discovery._utils import (
 )
 from lsm_discovery.function_words import CATEGORIES, FunctionWordCategory
 
-EPSILON = 0.0001  # From Niederhoffer & Pennebaker (2002), prevents div-by-zero
+EPSILON = 0.0001  # From Ireland et al. (2011), prevents div-by-zero
 
 
 def per_category_lsm(
@@ -53,7 +55,7 @@ def classical_lsm(
         speaker_a_turns: Iterable of strings, each one a turn (utterance) by speaker A.
         speaker_b_turns: Same for speaker B.
         categories: Tuple of FunctionWordCategory to use. Defaults to the 9 LIWC-style
-            categories from Niederhoffer & Pennebaker (2002). Pass your own to use a
+            categories from Ireland et al. (2011). Pass your own to use a
             different lexicon (e.g., LIWC if you have a license).
 
     Returns:

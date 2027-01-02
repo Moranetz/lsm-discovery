@@ -31,7 +31,7 @@ Over the whole exchange both speakers use similar amounts of each word class, so
 
 | Piece | State |
 |---|---|
-| Classical LSM (Niederhoffer & Pennebaker, 2002) | Implemented, with tests for the formula and edge cases. |
+| Classical LSM (formula from Ireland et al., 2011) | Implemented, with tests for the formula and edge cases. |
 | rLSM (Müller-Frommeyer, Frommeyer & Kauffeld, 2018) | Ported from the [authors' R code](https://github.com/LenaMullerFrommeyer/Introducing-rLSM), tested against hand-computed cases. Not yet checked against the R script's own output. |
 | sbLSM (Arnet, Scherer & von Wangenheim, 2024) | `sblsm()` and `score(method="sblsm")` raise `NotImplementedError` until it is ported. |
 | Persuasion For Good replication | The notebook in `notebooks/` is the plan, and every code cell in it is still commented out. |

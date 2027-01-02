@@ -18,7 +18,7 @@ This document records the methodological choices in `lsm-discovery` and the reas
 | 8 | Negations | Pennebaker & King (1999). | Includes n't contractions; double-counts with auxiliary verbs for those. |
 | 9 | Quantifiers | Penn Treebank POS-tag DT/CD definitions. | Includes cardinal numerals 1–10 and basic ordinals. |
 
-**Why these particular 9:** Niederhoffer & Pennebaker (2002) used 9 LIWC categories. The LIWC dictionary is proprietary, so we cannot redistribute their exact word lists. Our category boundaries match LIWC's stated definitions, but our membership lists are independently sourced from the references above. Where reasonable people would disagree on edge cases (e.g., is "back" an adverb or a noun?), we err on inclusion if the word appears in published LSM research and exclusion otherwise.
+**Why these particular 9:** they are the nine function-word categories in Table 1 of Ireland et al. (2011), which come from LIWC. The LIWC dictionary is proprietary, so we cannot redistribute their exact word lists. Our category boundaries match LIWC's stated definitions, but our membership lists are independently sourced from the references above. Where reasonable people would disagree on edge cases (e.g., is "back" an adverb or a noun?), we err on inclusion if the word appears in published LSM research and exclusion otherwise.
 
 **Override:** if you have a LIWC license, you can pass your own `categories` tuple to `classical_lsm()`, `rlsm()`, and `score()` to use the proprietary lists instead.
 
@@ -26,7 +26,7 @@ This document records the methodological choices in `lsm-discovery` and the reas
 
 ## Per-category similarity formula
 
-From Niederhoffer & Pennebaker (2002), p. 343:
+From Ireland et al. (2011), p. 40:
 
 ```
 LSM_c = 1 − |freq_c(speaker_a) − freq_c(speaker_b)| / (freq_c(speaker_a) + freq_c(speaker_b) + 0.0001)
@@ -34,13 +34,13 @@ LSM_c = 1 − |freq_c(speaker_a) − freq_c(speaker_b)| / (freq_c(speaker_a) + f
 
 Where `freq_c(speaker)` is the proportion of speaker's tokens that fall into category `c`.
 
-The +0.0001 epsilon is from the original paper, present to prevent divide-by-zero when neither speaker uses any words from the category. **Do not change this constant** without flagging it explicitly — replication studies depend on it.
+The +0.0001 is from the same paper. It prevents divide-by-zero when neither speaker uses any words from the category. The paper adds it to percentages (5 for 5%) and this code adds it to proportions (0.05), so here it weighs slightly more when a category is rare. **Do not change this constant** without flagging it explicitly — replication studies depend on it.
 
 ---
 
 ## Conversation-level aggregation
 
-### Classical LSM (Niederhoffer & Pennebaker, 2002)
+### Classical LSM (Ireland et al., 2011)
 
 ```
 LSM_conversation = mean over c in {1..9} of LSM_c

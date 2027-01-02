@@ -1,7 +1,7 @@
 """Tests for classical Language Style Matching.
 
 The hand-computed expected values in this file are derived from applying the
-Niederhoffer & Pennebaker (2002) formula by hand on small synthetic inputs.
+Ireland et al. (2011) formula by hand on small synthetic inputs.
 If you change the function-word lists, these expected values may shift —
 update them deliberately, with the new derivation noted in the docstring.
 """
@@ -55,7 +55,7 @@ def test_classical_disjoint_speakers_low_score() -> None:
     Note: classical LSM has a known property that categories where NEITHER speaker uses
     any words score ~1.0 (epsilon-dominated). That floors the average around 0.65-0.70
     for "maximum mismatch" inputs, not near 0. This is a real property of the metric, not
-    a bug — Niederhoffer & Pennebaker (2002) discuss it. To get scores near 0, both
+    a bug. To get scores near 0, both
     speakers must produce many turns where multiple categories are populated unequally.
     """
     a = ["The articles are everywhere in the example."]  # heavy on articles
